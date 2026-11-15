@@ -1,5 +1,6 @@
+import {finalFixtureCollector} from './final-fixtures.js';
 // Weighted exact team distributions. Uniform target-rank subtrees are summed
-// with suffix point distributions and score marginals, preserving tie bounds.
+// with suffix point distributions and score marginals, preserving tie bounds and uniformly allocated probabilities.
 export function calculateTeamSummary(input,targetTeamId,onProgress=()=>{}, {optimize=true}={}){
   const target=input.teamIds.indexOf(targetTeamId),mode=input.mode??'points',dims=mode==='points'?1:mode==='battles'?2:3;
   if(target<0)throw Error('対象チームが不正です。');
@@ -31,8 +32,9 @@ export function calculateTeamSummary(input,targetTeamId,onProgress=()=>{}, {opti
       }
     }
   }
-  const bucket=()=>({mass:zero,patterns:zero,rankLower:Array(6).fill(zero),rankUpper:Array(6).fill(zero),rankPatternsLower:Array(6).fill(zero),rankPatternsUpper:Array(6).fill(zero),goalLower:Array(3).fill(zero),goalUpper:Array(3).fill(zero)});
-  const total=bucket(),byPoints=new Map(),byMatch=games.map(g=>({matchId:g.id,home:g.home,away:g.away,scores:g.scores.map(s=>({homePoints:s.homePoints,awayPoints:s.awayPoints,mass:zero,goalLower:Array(3).fill(zero),goalUpper:Array(3).fill(zero)}))}));
+  const bucket=()=>({mass:zero,patterns:zero,rankProbability:Array(6).fill(zero),rankLower:Array(6).fill(zero),rankUpper:Array(6).fill(zero),rankPatternsLower:Array(6).fill(zero),rankPatternsUpper:Array(6).fill(zero),goalProbability:Array(3).fill(zero),goalLower:Array(3).fill(zero),goalUpper:Array(3).fill(zero)});
+  const total=bucket(),byPoints=new Map(),byMatch=games.map(g=>({matchId:g.id,home:g.home,away:g.away,scores:g.scores.map(s=>({homePoints:s.homePoints,awayPoints:s.awayPoints,mass:zero,goalProbability:Array(3).fill(zero),goalLower:Array(3).fill(zero),goalUpper:Array(3).fill(zero)}))}));
+  const finalFixtures=finalFixtureCollector(input,target);
   const chosen=Array(n).fill(0);let processed=zero,visited=0,last=performance.now();
   function report(force=false){if(force||performance.now()-last>250){onProgress({phase:'team-summary',processed:String(processed),total:String(pathsTotal)});last=performance.now();}}
   function order(depth){
@@ -50,13 +52,15 @@ export function calculateTeamSummary(input,targetTeamId,onProgress=()=>{}, {opti
   function addGoals(b,mass,first,last){
     b.mass+=mass;
     for(let i=0;i<3;i++){
-      if(mode==='points'){const allocated=(mass/C(last-first+1))*C(Math.max(0,Math.min(last,i)-first+1));b.goalLower[i]+=allocated;b.goalUpper[i]+=allocated;}
+      const allocated=(mass/C(last-first+1))*C(Math.max(0,Math.min(last,i)-first+1));b.goalProbability[i]+=allocated;
+      if(mode==='points'){b.goalLower[i]+=allocated;b.goalUpper[i]+=allocated;}
       else {if(last<=i)b.goalLower[i]+=mass;if(first<=i)b.goalUpper[i]+=mass;}
     }
   }
   function add(b,weight,paths,first,last){
     const mass=weight*sixty;addGoals(b,mass,first,last);b.patterns+=paths;
     for(let rank=first;rank<=last;rank++){
+      b.rankProbability[rank]+=mass/C(last-first+1);
       if(mode==='points'){b.rankLower[rank]+=mass/C(last-first+1);b.rankUpper[rank]+=mass/C(last-first+1);}
       else {if(first===last)b.rankLower[rank]+=mass;b.rankUpper[rank]+=mass;}
       if(first===last)b.rankPatternsLower[rank]+=paths;b.rankPatternsUpper[rank]+=paths;
@@ -65,7 +69,8 @@ export function calculateTeamSummary(input,targetTeamId,onProgress=()=>{}, {opti
   function visit(depth,weight){
     visited++;const ranks=depth===n||optimize?order(depth):null;
     if(ranks){
-      const {first,last}=ranks,massWeight=weight*suffixWeight[depth];add(total,massWeight,suffixPaths[depth],first,last);
+      const {first,last}=ranks;finalFixtures?.add(depth,chosen,first,last,values[1]?.[target]??0);
+      const massWeight=weight*suffixWeight[depth];add(total,massWeight,suffixPaths[depth],first,last);
       for(const [points,tail]of suffixPoints[depth]){
         const finalPoints=values[0][target]+points;if(!byPoints.has(finalPoints))byPoints.set(finalPoints,bucket());
         add(byPoints.get(finalPoints),weight*tail.weight,tail.paths,first,last);
@@ -88,20 +93,28 @@ export function calculateTeamSummary(input,targetTeamId,onProgress=()=>{}, {opti
   }
   report(true);visit(0,one);report(true);
   const encode=b=>Object.fromEntries(Object.entries(b).map(([k,v])=>[k,Array.isArray(v)?v.map(String):String(v)]));
-  return {kind:'sfl-team-summary',version:1,mode,targetTeamId,denominator:String(weightTotal*60n),processed:String(processed),total:encode(total),scores:[...byPoints].sort((a,b)=>a[0]-b[0]).map(([points,b])=>({points,...encode(b)})),matches:byMatch.map(m=>({...m,scores:m.scores.map(({homePoints,awayPoints,...b})=>({homePoints,awayPoints,...encode(b)}))})),visited};
+  return {kind:'sfl-team-summary',version:2,finalFixtures:finalFixtures?.result()??null,mode,targetTeamId,denominator:String(weightTotal*60n),processed:String(processed),total:encode(total),scores:[...byPoints].sort((a,b)=>a[0]-b[0]).map(([points,b])=>({points,...encode(b)})),matches:byMatch.map(m=>({...m,scores:m.scores.map(({homePoints,awayPoints,...b})=>({homePoints,awayPoints,...encode(b)}))})),visited};
 }
 
 export function verifyTeamSummary(summary){
   try{
-    if(summary.kind!=='sfl-team-summary'||summary.version!==1||!['points','battles','rounds'].includes(summary.mode))return false;
+    if(summary.kind!=='sfl-team-summary'||summary.version!==2||!['points','battles','rounds'].includes(summary.mode))return false;
     const den=BigInt(summary.denominator),paths=BigInt(summary.processed);if(den<=0n||paths<1n||BigInt(summary.total.mass)!==den||BigInt(summary.total.patterns)!==paths)return false;
-    const fields=['rankLower','rankUpper','rankPatternsLower','rankPatternsUpper','goalLower','goalUpper'];
+    const fields=['rankProbability','goalProbability','rankLower','rankUpper','rankPatternsLower','rankPatternsUpper','goalLower','goalUpper'];
     const valid=b=>{
       const mass=BigInt(b.mass);if(mass<=0n)return false;
       for(const [lo,hi,size]of [['rankLower','rankUpper',6],['goalLower','goalUpper',3],['rankPatternsLower','rankPatternsUpper',6]])if(b[lo]){
         if(b[lo].length!==size||b[hi].length!==size)return false;
         const limit=lo==='rankPatternsLower'?BigInt(b.patterns):mass;
         for(let i=0;i<size;i++){const l=BigInt(b[lo][i]),h=BigInt(b[hi][i]);if(l<0n||h<l||h>limit||summary.mode==='points'&&lo!=='rankPatternsLower'&&l!==h)return false;}
+      }
+      for(const [field,lo,hi,size]of [['rankProbability','rankLower','rankUpper',6],['goalProbability','goalLower','goalUpper',3]])if(b[lo]){
+        if(!Array.isArray(b[field])||b[field].length!==size)return false;
+        for(let i=0;i<size;i++)if(BigInt(b[field][i])<BigInt(b[lo][i])||BigInt(b[field][i])>BigInt(b[hi][i]))return false;
+      }
+      if(b.rankProbability){
+        if(b.rankProbability.reduce((n,v)=>n+BigInt(v),0n)!==mass)return false;
+        for(let i=0;i<3;i++)if(b.rankProbability.slice(0,i+1).reduce((n,v)=>n+BigInt(v),0n)!==BigInt(b.goalProbability[i]))return false;
       }
       if(b.rankLower){const sum=a=>a.reduce((n,v)=>n+BigInt(v),0n);if(sum(b.rankLower)>mass||sum(b.rankUpper)<mass||sum(b.rankPatternsLower)>BigInt(b.patterns)||sum(b.rankPatternsUpper)<BigInt(b.patterns))return false;}
       return b.goalLower.every((_,i)=>i===0||BigInt(b.goalLower[i])>=BigInt(b.goalLower[i-1])&&BigInt(b.goalUpper[i])>=BigInt(b.goalUpper[i-1]));
@@ -112,7 +125,7 @@ export function verifyTeamSummary(summary){
     for(const m of summary.matches){
       if(!m.scores.length||m.scores.some(s=>!valid(s)))return false;
       if(m.scores.reduce((n,s)=>n+BigInt(s.mass),0n)!==den)return false;
-      for(const f of ['goalLower','goalUpper'])for(let i=0;i<3;i++)if(m.scores.reduce((n,s)=>n+BigInt(s[f][i]),0n)!==BigInt(summary.total[f][i]))return false;
+      for(const f of ['goalProbability','goalLower','goalUpper'])for(let i=0;i<3;i++)if(m.scores.reduce((n,s)=>n+BigInt(s[f][i]),0n)!==BigInt(summary.total[f][i]))return false;
     }
     return true;
   }catch{return false;}

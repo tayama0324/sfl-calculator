@@ -1,3 +1,4 @@
+import {searchProgressPercent} from '../docs/js/summary-policy.js';
 import {verifyTeamSummary} from '../docs/js/team-summary.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -159,7 +160,7 @@ test('real worker returns only complete condition results with verified witnesse
   const worker=new Worker(new URL('./helpers/worker-harness.js',import.meta.url));
   try{
     const messages=await new Promise((resolve,reject)=>{const all=[],timeout=setTimeout(()=>reject(new Error('worker timeout')),10000);worker.on('error',error=>{clearTimeout(timeout);reject(error);});worker.on('message',m=>{all.push(m);if(m.type==='error'){clearTimeout(timeout);reject(new Error(m.message));}if(m.type==='search-done'){clearTimeout(timeout);resolve(all);}});worker.postMessage({type:'condition-search',division:d,config:x.conditionSearch.S});});
-    assert(messages.some(m=>m.type==='search-progress'));const r=messages.at(-1).result;assert(r.complete);assert(verifySearchResult(r));assert.equal(r.processed,r.total);assert(verifyTeamSummary(r.teamSummary));assert.equal(r.teamSummary.processed,r.total);assert.equal(r.teamSummary.targetTeamId,x.conditionSearch.S.targetTeamId);assert(messages.some(m=>m.phase==='team-summary'));
+    assert(messages.some(m=>m.type==='search-progress'));const r=messages.at(-1).result;assert(r.complete);assert(verifySearchResult(r));assert.equal(r.processed,r.total);assert(verifyTeamSummary(r.teamSummary));assert.equal(r.teamSummary.processed,r.total);assert.equal(r.teamSummary.targetTeamId,x.conditionSearch.S.targetTeamId);assert(messages.some(m=>m.phase==='team-summary'));const progress=messages.filter(m=>m.type==='search-progress'),percentages=progress.map(searchProgressPercent);assert.equal(percentages[0],0);assert.equal(percentages.at(-1),100);assert(percentages.every((p,i)=>i===0||p>=percentages[i-1]));assert.equal(searchProgressPercent(progress.filter(m=>m.phase!=='team-summary').at(-1)),50);assert.equal(searchProgressPercent(progress.find(m=>m.phase==='team-summary')),50);
   }finally{await worker.terminate();}
 });
 

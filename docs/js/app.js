@@ -1,6 +1,7 @@
+import {bindFinalFixtures} from './final-fixtures-ui.js';
 import {renderQualificationTrendBody} from './qualification-trends-ui.js';
 import {verifyTeamSummary} from './team-summary.js';
-import {divisionAutoPlan,shouldAutoSearch,parseSummaryRoute,MC_PRESETS,normalizedTrials} from './summary-policy.js';
+import {divisionAutoPlan,shouldAutoSearch,parseSummaryRoute,MC_PRESETS,normalizedTrials,searchProgressPercent} from './summary-policy.js';
 import {divisionSelection,summaryLayout,linkSummaryTeams,simplifyResultPresentation} from './summary-layout.js';
 import {userSettings,applyUserSettings} from './user-settings.js';
 import {clearStoredCheckpoints,restoreMatchingCheckpoint} from './checkpoint-storage.js';
@@ -71,6 +72,8 @@ function renderResult(d) {
   return renderAssumptionWarning(saved,{disabled:!!run,conditions:feature==='conditions'})+(feature==='conditions'?renderSearchResult(saved,d,searchConfig()):renderProbability(saved,{...d,cases:[]}));
 }
 function bindExampleButtons(){
+  const fixtureSaved=currentSavedResult();
+  if(fixtureSaved?.result?.teamSummary?.finalFixtures)bindFinalFixtures(document,fixtureSaved.result.teamSummary,fixtureSaved.input,fixtureSaved.fixtureOptions={...fixtureSaved.fixtureOptions,mapOnly:true});
   simplifyResultPresentation(document);
   for(const id of ['trend-goal','trend-include-own'])if($('#'+id))$('#'+id).onchange=()=>{
     const saved=currentSavedResult();if(!saved?.result?.teamSummary)return;
@@ -205,7 +208,7 @@ function updateResumeAvailability(){if($('#extend'))$('#extend').disabled=!canRe
 function updateRunStatus() {
   if (!run || !$('#run-status')) return;
   const seconds=(performance.now()-run.started)/1000,p=run.progress;
-  if(run.kind==='search'){const p=run.progress;$('#run-status').textContent=`Division ${run.divisionId} · ${p?.phase==='team-summary'?'順位・得点分布を集計':'条件探索'} · ${seconds.toFixed(1)}秒${p?` · ${BigInt(p.processed).toLocaleString()} / ${BigInt(p.total).toLocaleString()}状態`:''}`;$('#progress').value=p?Number(BigInt(p.processed)*100000n/BigInt(p.total))/1000:0;return;}
+  if(run.kind==='search'){const p=run.progress;$('#run-status').textContent=`Division ${run.divisionId} · ${p?.phase==='team-summary'?'順位・得点分布を集計（2/2）':'条件探索（1/2）'} · ${seconds.toFixed(1)}秒${p?` · ${BigInt(p.processed).toLocaleString()} / ${BigInt(p.total).toLocaleString()}状態`:''}`;$('#progress').value=searchProgressPercent(p);return;}
   const bundle=results.get(run.divisionId);
   if(run.kind==='monteCarlo'){ $('#run-status').textContent=`Division ${run.divisionId} · モンテカルロ · ${seconds.toFixed(1)}秒 · ${p?BigInt(p.processed).toLocaleString():0} / ${run.goal.toLocaleString()}試行${run.stopping?' · 停止待ち':''}`;$('#progress').value=p?Number(p.processed)/run.goal*100:0;return; }
   const entry=bundle.entries.find(e=>e.id===run.caseId);

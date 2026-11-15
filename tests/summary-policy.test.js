@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';
-import {migrateData,remaining} from '../docs/js/model.js';import {divisionAutoPlan,shouldAutoSearch,parseSummaryRoute,normalizedTrials,MC_PRESETS,withinAutoLimit} from '../docs/js/summary-policy.js';
+import {migrateData,remaining} from '../docs/js/model.js';import {divisionAutoPlan,shouldAutoSearch,parseSummaryRoute,normalizedTrials,MC_PRESETS,withinAutoLimit,searchProgressPercent} from '../docs/js/summary-policy.js';
 const data=migrateData(JSON.parse(await readFile(new URL('../docs/data/default.json',import.meta.url))));
 test('division auto always uses points, exact up to 100000 states and fast MC above',()=>{
  const d=structuredClone(data.divisions[1]);d.explorationMode='rounds';d.simulation.trials=3000000;
@@ -23,4 +23,12 @@ test('MC tiers are only 100k, 1m and 3m, old custom counts normalize to fast',()
 test('hierarchy routes validate division and team identities',()=>{
  assert.deepEqual(parseSummaryRoute('',data),{page:'home'});assert.deepEqual(parseSummaryRoute('#division/F',data),{page:'division',divisionId:'F'});assert.deepEqual(parseSummaryRoute('#division/S/team/fav',data),{page:'team',divisionId:'S',teamId:'fav'});
  for(const hash of ['#division/X','#division/F/team/fav','#division/S/team/missing','#division/S/extra'])assert.deepEqual(parseSummaryRoute(hash,data),{page:'home'});
+});
+
+test('search progress uses one bar across two passes regardless of their state counts',()=>{
+ assert.equal(searchProgressPercent(null),0);
+ const sequence=[{processed:'0',total:'100'},{processed:'50',total:'100'},{processed:'100',total:'100'},{phase:'team-summary',processed:'0',total:'1000000000000000000000000000'},{phase:'team-summary',processed:'500000000000000000000000000',total:'1000000000000000000000000000'},{phase:'team-summary',processed:'1000000000000000000000000000',total:'1000000000000000000000000000'}];
+ assert.deepEqual(sequence.map(searchProgressPercent),[0,25,50,50,75,100]);
+ assert.equal(searchProgressPercent({processed:'2',total:'1'}),50);
+ assert.equal(searchProgressPercent({phase:'team-summary',processed:'0',total:'0'}),50);
 });

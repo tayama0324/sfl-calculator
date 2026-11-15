@@ -17,3 +17,12 @@ export function parseSummaryRoute(hash,data){
   if(parts.length===4&&parts[2]==='team'&&d.teams.some(t=>t.id===parts[3]))return {page:'team',divisionId:d.id,teamId:parts[3]};
   return {page:'home'};
 }
+
+// The two search passes each occupy half of the displayed progress bar.
+export function searchProgressPercent(progress){
+  if(!progress)return 0;
+  const base=progress.phase==='team-summary'?50:0,total=BigInt(progress.total);
+  if(total<=0n)return base;
+  const processed=BigInt(progress.processed),bounded=processed<0n?0n:processed>total?total:processed;
+  return base+Number(bounded*50000n/total)/1000;
+}
