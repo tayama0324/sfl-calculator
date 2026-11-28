@@ -14,6 +14,10 @@
     {
       "url": "https://sf6freak.com/contents/results/sfl-2026/",
       "label": "SF6 Freak：基準順位表の照合"
+    },
+    {
+      "url": "https://esports-world.jp/report/68504",
+      "label": "eSports World：Division F 第8節終了時の順位・得失（2026-11-28照合）"
     }
   ],
   "divisions": [
@@ -353,14 +357,14 @@
           "shortName": "G8S"
         },
         {
-          "id": "rej",
-          "name": "REJECT",
-          "shortName": "REJECT"
-        },
-        {
           "id": "rid",
           "name": "RIDDLE ORDER",
           "shortName": "RID"
+        },
+        {
+          "id": "rej",
+          "name": "REJECT",
+          "shortName": "REJECT"
         },
         {
           "id": "dfm",
@@ -591,8 +595,8 @@
         }
       ],
       "baseline": {
-        "asOf": "2026-11-10",
-        "sourceStatus": "user-provided",
+        "asOf": "2026-11-27",
+        "sourceStatus": "secondary-checked",
         "includedMatchIds": [
           "f-1-g8s-oja",
           "f-1-rej-vl",
@@ -614,49 +618,52 @@
           "f-6-oja-g8s",
           "f-7-g8s-vl",
           "f-7-rej-rid",
-          "f-7-oja-dfm"
+          "f-7-oja-dfm",
+          "f-8-g8s-rej",
+          "f-8-dfm-vl",
+          "f-8-oja-rid"
         ],
         "standings": [
           {
             "teamId": "g8s",
-            "played": 7,
-            "points": 190,
-            "battleDiff": 11,
-            "roundDiff": 12
-          },
-          {
-            "teamId": "rej",
-            "played": 7,
-            "points": 180,
+            "played": 8,
+            "points": 220,
             "battleDiff": 12,
-            "roundDiff": 25
+            "roundDiff": 15
           },
           {
             "teamId": "rid",
-            "played": 7,
-            "points": 180,
-            "battleDiff": 5,
+            "played": 8,
+            "points": 210,
+            "battleDiff": 6,
             "roundDiff": 11
           },
           {
+            "teamId": "rej",
+            "played": 8,
+            "points": 190,
+            "battleDiff": 11,
+            "roundDiff": 22
+          },
+          {
             "teamId": "dfm",
-            "played": 7,
-            "points": 140,
-            "battleDiff": -2,
-            "roundDiff": -2
+            "played": 8,
+            "points": 150,
+            "battleDiff": -4,
+            "roundDiff": -8
           },
           {
             "teamId": "vl",
-            "played": 7,
-            "points": 110,
-            "battleDiff": -13,
-            "roundDiff": -24
+            "played": 8,
+            "points": 140,
+            "battleDiff": -11,
+            "roundDiff": -18
           },
           {
             "teamId": "oja",
-            "played": 7,
-            "points": 90,
-            "battleDiff": -13,
+            "played": 8,
+            "points": 100,
+            "battleDiff": -14,
             "roundDiff": -22
           }
         ]
