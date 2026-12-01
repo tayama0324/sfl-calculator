@@ -111,3 +111,6 @@ body[data-page=home] .compact-hero,body[data-page=home] .model-notice,body[data-
 .final-conditions tbody > tr + tr > td { border-top: 2px solid #607382; }
 .final-conditions tbody > tr > th { vertical-align: top; padding-top: 18px; font-size: 13px; font-weight: 700; color: #e3edf5; }
 .final-conditions tbody > tr > td { padding-top: 18px; padding-bottom: 18px; }
+.point-mode-warning { margin: 16px 22px; padding: 16px 18px; border: 1px solid #d6a157; border-left: 4px solid #ffc476; border-radius: 6px; background: #49321e; color: #ffe6c2; }
+.point-mode-warning strong { display: block; font-size: 14px; }
+.point-mode-warning p { margin-top: 8px; font-size: 13px; line-height: 1.8; }
