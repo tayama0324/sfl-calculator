@@ -85,7 +85,9 @@ test('marginal bounds deliberately do not claim to find conjunction-only guarant
   }
 });
 test('real input exports new conditions, keeps own conjunctions, and explains empty marginal results',async()=>{
-  const data=migrateData(JSON.parse(await readFile(new URL('../docs/data/default.json',import.meta.url))));
+  const raw=JSON.parse(await readFile(new URL('../docs/data/default.json',import.meta.url)));
+ const historical=JSON.parse(await readFile(new URL('./fixtures/division-s-round8.json',import.meta.url)));
+ raw.divisions[0]=historical;const data=migrateData(raw);
   const d=data.divisions[0];d.cases=[];
   // Keep a small real fixture with fixed scores, including an extension score.
   for(const m of d.fixtures)if(!d.baseline.includedMatchIds.includes(m.id)&&!d.results[m.id])d.fixedScores[m.id]='30-20';
@@ -114,7 +116,9 @@ test('other-team necessary minima include unresolved cases and v4 exports stay v
 });
 
 test('round 8 ZETA hides own fixtures from other-team guarantees, including opponent score bounds',async()=>{
- const data=migrateData(JSON.parse(await readFile(new URL('../docs/data/default.json',import.meta.url))));
+ const raw=JSON.parse(await readFile(new URL('../docs/data/default.json',import.meta.url)));
+ const historical=JSON.parse(await readFile(new URL('./fixtures/division-s-round8.json',import.meta.url)));
+ raw.divisions[0]=historical;const data=migrateData(raw);
  const d=data.divisions[0];d.cases=[];
  const c={targetTeamId:'zet',mode:'points',goal:'all',caseId:'@input'},r=runConditionSearch(d,c);
  // Legacy single-match rendering remains filtered when no joint tables exist.

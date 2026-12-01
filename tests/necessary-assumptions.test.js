@@ -33,7 +33,9 @@ test('applying conditions fixes only forced scores and never chooses arbitrary 3
   const impossible=fixture(0,0);impossible.singleMatchConditions.analysis.necessary=null;assert.throws(()=>necessaryAssumptions(impossible));
 });
 test('necessary clauses are unabridged, contracted, button-free per clause, and only point mode offers apply',async()=>{
-  const data=migrateData(JSON.parse(await readFile(new URL('../docs/data/default.json',import.meta.url))));
+  const raw=JSON.parse(await readFile(new URL('../docs/data/default.json',import.meta.url)));
+ const historical=JSON.parse(await readFile(new URL('./fixtures/division-s-round8.json',import.meta.url)));
+ raw.divisions[0]=historical;const data=migrateData(raw);
   const d=data.divisions[0];d.cases=[];
   for(const m of d.fixtures)if(!d.baseline.includedMatchIds.includes(m.id)&&!d.results[m.id])d.fixedScores[m.id]='30-20';
   const c={mode:'points',goal:'all',targetTeamId:d.teams[0].id,caseId:'@input'},r=runConditionSearch(d,c);
