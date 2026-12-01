@@ -34,3 +34,15 @@ test('search progress uses one bar across two passes regardless of their state c
  assert.equal(searchProgressPercent({processed:'2',total:'1'}),50);
  assert.equal(searchProgressPercent({phase:'team-summary',processed:'0',total:'0'}),50);
 });
+
+test('last three fixtures force round ranking, including saved point settings and fixed-score assumptions',()=>{
+ const d=structuredClone(data.divisions[0]);
+ d.baseline.includedMatchIds=d.fixtures.filter(m=>m.round<=9).map(m=>m.id);
+ assert.equal(divisionAutoPlan(d).explorationMode,'rounds');
+ assert.equal(divisionAutoPlan(d).calculationMethod,'monteCarlo');
+ assert.equal(shouldAutoSearch(d,{mode:'points'},null,'new'),false);
+ for(const m of remaining(d))d.results[m.id]={homePoints:40,awayPoints:0,homeBattleDiffDelta:7,homeRoundDiffDelta:14};
+ assert.equal(divisionAutoPlan(d).explorationMode,'rounds');
+ assert.equal(divisionAutoPlan(d).calculationMethod,'exact');
+ assert.equal(shouldAutoSearch(d,{mode:'points'},null,'new'),true);
+});
