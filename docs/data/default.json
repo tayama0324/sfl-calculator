@@ -360,24 +360,24 @@
           "shortName": "G8S"
         },
         {
-          "id": "rid",
-          "name": "RIDDLE ORDER",
-          "shortName": "RID"
-        },
-        {
           "id": "rej",
           "name": "REJECT",
           "shortName": "REJECT"
         },
         {
-          "id": "dfm",
-          "name": "DetonatioN FocusMe",
-          "shortName": "DFM"
+          "id": "rid",
+          "name": "RIDDLE ORDER",
+          "shortName": "RID"
         },
         {
           "id": "vl",
           "name": "VARREL",
           "shortName": "VARREL"
+        },
+        {
+          "id": "dfm",
+          "name": "DetonatioN FocusMe",
+          "shortName": "DFM"
         },
         {
           "id": "oja",
@@ -598,8 +598,8 @@
         }
       ],
       "baseline": {
-        "asOf": "2026-11-27",
-        "sourceStatus": "secondary-checked",
+        "asOf": "2026-12-04",
+        "sourceStatus": "user-provided",
         "includedMatchIds": [
           "f-1-g8s-oja",
           "f-1-rej-vl",
@@ -624,50 +624,53 @@
           "f-7-oja-dfm",
           "f-8-g8s-rej",
           "f-8-dfm-vl",
-          "f-8-oja-rid"
+          "f-8-oja-rid",
+          "f-9-g8s-rid",
+          "f-9-rej-dfm",
+          "f-9-vl-oja"
         ],
         "standings": [
           {
             "teamId": "g8s",
-            "played": 8,
-            "points": 220,
-            "battleDiff": 12,
-            "roundDiff": 15
-          },
-          {
-            "teamId": "rid",
-            "played": 8,
-            "points": 210,
-            "battleDiff": 6,
-            "roundDiff": 11
+            "played": 9,
+            "points": 260,
+            "battleDiff": 17,
+            "roundDiff": 23
           },
           {
             "teamId": "rej",
-            "played": 8,
-            "points": 190,
-            "battleDiff": 11,
-            "roundDiff": 22
+            "played": 9,
+            "points": 220,
+            "battleDiff": 12,
+            "roundDiff": 25
           },
           {
-            "teamId": "dfm",
-            "played": 8,
-            "points": 150,
-            "battleDiff": -4,
-            "roundDiff": -8
+            "teamId": "rid",
+            "played": 9,
+            "points": 210,
+            "battleDiff": 1,
+            "roundDiff": 3
           },
           {
             "teamId": "vl",
-            "played": 8,
-            "points": 140,
-            "battleDiff": -11,
-            "roundDiff": -18
+            "played": 9,
+            "points": 170,
+            "battleDiff": -10,
+            "roundDiff": -17
+          },
+          {
+            "teamId": "dfm",
+            "played": 9,
+            "points": 160,
+            "battleDiff": -5,
+            "roundDiff": -11
           },
           {
             "teamId": "oja",
-            "played": 8,
-            "points": 100,
-            "battleDiff": -14,
-            "roundDiff": -22
+            "played": 9,
+            "points": 110,
+            "battleDiff": -15,
+            "roundDiff": -23
           }
         ]
       },

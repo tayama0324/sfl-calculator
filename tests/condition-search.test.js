@@ -140,7 +140,7 @@ test('target vs other teams cutoff vector agrees with rank-group classification'
 test('cost reflects assumptions with BigInt across modes and warning boundaries',()=>{
   const x=data(),s=x.divisions[0],f=x.divisions[1];
   // Keep six unplayed matches for the cost boundary fixture.
-  s.baseline.includedMatchIds=s.fixtures.filter(m=>m.round<=8).map(m=>m.id);s.baseline.standings.forEach(t=>t.played=8);
+  for(const d of [s,f]){d.baseline.includedMatchIds=d.fixtures.filter(m=>m.round<=8).map(m=>m.id);d.baseline.standings.forEach(t=>t.played=8);}
   assert.equal(exhaustiveCost(s,'points',1).perCase,'46656');assert.equal(exhaustiveCost(f,'points',1).perCase,'46656');
   assert.equal(exhaustiveCost(s,'battles',1).perCase,'2176782336');assert.equal(exhaustiveCost(s,'rounds',1).perCase,'5976646846618176');
   const old=exhaustiveCost(s,'rounds',2);for(const m of remaining(s))s.fixedScores[m.id]='40-0';s.cases[0].conditions=[{targetTeamId:s.teams[0].id,mode:'win'}];assert(BigInt(exhaustiveCost(s,'rounds',2).total)<BigInt(old.total));assert.equal(exhaustiveCost(s,'points',2).total,'2');
