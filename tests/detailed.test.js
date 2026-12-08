@@ -1,3 +1,4 @@
+import {readCalculationFixture} from './calculation-fixture.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -6,7 +7,7 @@ import { playerDistribution, matchDistribution, conditionedOutcomes } from '../d
 import { calculate } from '../docs/js/engine.js';
 import { SCORES, resolveMatch, prepare, migrateData, validate, verifyFractions, remaining, BASE_CASE, boundsOf, formatDifference } from '../docs/js/model.js';
 import { renderCases, renderComparison } from '../docs/js/comparison-ui.js';
-const raw=JSON.parse(await readFile(new URL('../docs/data/default.json',import.meta.url)));
+const raw=await readCalculationFixture();
 const data=()=>migrateData(raw);
 const input=(mode,matches=[],points=[100,100,100,100,100,100])=>({mode,matches,points,battleDiffs:[0,0,0,0,0,0],roundDiffs:[0,0,0,0,0,0],teamIds:['a','b','c','d','e','f']});
 const key=o=>`${o.homeWins},${o.battleDiff},${o.roundDiff}`;

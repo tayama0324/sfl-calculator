@@ -1,3 +1,4 @@
+import {readCalculationFixture} from './calculation-fixture.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -8,7 +9,7 @@ import {migrateData,remaining,prepare,BASE_CASE,verifyFractions,boundsOf,validat
 import {calculate} from '../docs/js/engine.js';
 import {renderComparison} from '../docs/js/comparison-ui.js';
 import {estimateText} from '../docs/js/monte-carlo-ui.js';
-const raw=JSON.parse(await readFile(new URL('../docs/data/default.json',import.meta.url)));
+const raw=await readCalculationFixture();
 function division(mode='points'){
   const d=migrateData(raw).divisions[0];d.calculationMethod='monteCarlo';d.explorationMode=mode;d.simulation.seed='再現テスト-0001';
   d.cases=[{id:'win',name:'A全勝',conditions:[{targetTeamId:d.teams[0].id,mode:'win'}]},{id:'same',name:'基準と同一',conditions:[]}];

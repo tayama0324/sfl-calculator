@@ -1,3 +1,4 @@
+import {readCalculationFixture} from './calculation-fixture.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -80,7 +81,7 @@ test('no remaining matches, impossible goals, unresolved ties and unobservable s
   assert.deepEqual(analyzeMatchConditions(cells,1).sufficient,[]);
 });
 test('exported match witnesses replay, corrupt vectors are rejected, and legacy results remain verifiable',async()=>{
-  const data=migrateData(JSON.parse(await readFile(new URL('../docs/data/default.json',import.meta.url))));const d=data.divisions[0];
+  const data=migrateData(await readCalculationFixture());const d=data.divisions[0];
   for(const m of remaining(d).slice(0,-2))d.results[m.id]={homePoints:40,awayPoints:0,homeBattleDiffDelta:7,homeRoundDiffDelta:14};
   const own=remaining(d)[0];d.fixedScores[own.id]='30-20';d.fixedDetails={[own.id]:{battleDiff:null,roundDiff:0}};d.cases=[];
   const c={targetTeamId:own.awayTeamId,goal:'all',mode:'battles',caseId:'@input'};

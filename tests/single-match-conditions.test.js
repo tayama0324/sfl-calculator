@@ -1,3 +1,4 @@
+import {readCalculationFixture} from './calculation-fixture.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {searchPrepared,verifySearchResult,reconstructExample,runConditionSearch} from '../docs/js/condition-search.js';
@@ -85,7 +86,7 @@ test('marginal bounds deliberately do not claim to find conjunction-only guarant
   }
 });
 test('real input exports new conditions, keeps own conjunctions, and explains empty marginal results',async()=>{
-  const raw=JSON.parse(await readFile(new URL('../docs/data/default.json',import.meta.url)));
+  const raw=await readCalculationFixture();
  const historical=JSON.parse(await readFile(new URL('./fixtures/division-s-round8.json',import.meta.url)));
  raw.divisions[0]=historical;const data=migrateData(raw);
   const d=data.divisions[0];d.cases=[];
@@ -116,7 +117,7 @@ test('other-team necessary minima include unresolved cases and v4 exports stay v
 });
 
 test('round 8 ZETA hides own fixtures from other-team guarantees, including opponent score bounds',async()=>{
- const raw=JSON.parse(await readFile(new URL('../docs/data/default.json',import.meta.url)));
+ const raw=await readCalculationFixture();
  const historical=JSON.parse(await readFile(new URL('./fixtures/division-s-round8.json',import.meta.url)));
  raw.divisions[0]=historical;const data=migrateData(raw);
  const d=data.divisions[0];d.cases=[];

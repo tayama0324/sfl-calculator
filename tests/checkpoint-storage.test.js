@@ -1,7 +1,8 @@
+import {readCalculationFixture} from './calculation-fixture.js';
 import test from 'node:test';import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';
 import {migrateData,remaining} from '../docs/js/model.js';import {emptyCheckpoint} from '../docs/js/monte-carlo.js';
 import {clearStoredCheckpoints,restoreMatchingCheckpoint} from '../docs/js/checkpoint-storage.js';
-const data=migrateData(JSON.parse(await readFile(new URL('../docs/data/default.json',import.meta.url))));
+const data=migrateData(await readCalculationFixture());
 function fixture(){const d=structuredClone(data.divisions[0]);d.cases=[];d.calculationMethod='monteCarlo';d.simulation.seed='restore-test';const map=new Map(),storage={getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)};return {d,storage};}
 test('unchanged MC checkpoint restores and trial-count changes still permit continuation',()=>{
  const {d,storage}=fixture(),cp=emptyCheckpoint(d);storage.setItem('sfl-mc:last-S',JSON.stringify(cp));d.simulation.trials++;

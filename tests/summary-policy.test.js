@@ -34,3 +34,10 @@ test('search progress uses one bar across two passes regardless of their state c
  assert.equal(searchProgressPercent({processed:'2',total:'1'}),50);
  assert.equal(searchProgressPercent({phase:'team-summary',processed:'0',total:'0'}),50);
 });
+
+test('completed divisions use final tie-break standings; one remaining round still uses points',()=>{
+ const d=structuredClone(data.divisions[0]);d.baseline.includedMatchIds=d.fixtures.map(m=>m.id);
+ assert.deepEqual(divisionAutoPlan(d),{explorationMode:'rounds',calculationMethod:'exact',trials:100000});
+ d.baseline.includedMatchIds=d.fixtures.filter(m=>m.round<=9).map(m=>m.id);
+ assert.equal(divisionAutoPlan(d).explorationMode,'points');
+});

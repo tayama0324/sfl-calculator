@@ -268,7 +268,7 @@
         }
       ],
       "baseline": {
-        "asOf": "2026-12-01",
+        "asOf": "2026-12-08",
         "sourceStatus": "user-provided",
         "includedMatchIds": [
           "s-1-fav-ibs",
@@ -297,50 +297,53 @@
           "s-8-cr-sol",
           "s-9-zet-sol",
           "s-9-cr-fav",
-          "s-9-ixa-ibs"
+          "s-9-ixa-ibs",
+          "s-10-fav-zet",
+          "s-10-sol-ibs",
+          "s-10-ixa-cr"
         ],
         "standings": [
           {
             "teamId": "zet",
-            "played": 9,
-            "points": 240,
-            "battleDiff": 11,
-            "roundDiff": 17
+            "played": 10,
+            "points": 270,
+            "battleDiff": 14,
+            "roundDiff": 21
           },
           {
             "teamId": "fav",
-            "played": 9,
-            "points": 230,
-            "battleDiff": 12,
-            "roundDiff": 19
+            "played": 10,
+            "points": 240,
+            "battleDiff": 9,
+            "roundDiff": 15
           },
           {
             "teamId": "sol",
-            "played": 9,
-            "points": 230,
-            "battleDiff": 6,
+            "played": 10,
+            "points": 240,
+            "battleDiff": 4,
             "roundDiff": 5
           },
           {
             "teamId": "ibs",
-            "played": 9,
-            "points": 190,
-            "battleDiff": -12,
+            "played": 10,
+            "points": 220,
+            "battleDiff": -10,
             "roundDiff": -22
           },
           {
             "teamId": "cr",
-            "played": 9,
-            "points": 160,
-            "battleDiff": -6,
-            "roundDiff": -5
+            "played": 10,
+            "points": 190,
+            "battleDiff": -4,
+            "roundDiff": -2
           },
           {
             "teamId": "ixa",
-            "played": 9,
-            "points": 130,
-            "battleDiff": -11,
-            "roundDiff": -14
+            "played": 10,
+            "points": 140,
+            "battleDiff": -13,
+            "roundDiff": -17
           }
         ]
       },

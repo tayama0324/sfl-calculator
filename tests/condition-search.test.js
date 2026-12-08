@@ -1,3 +1,4 @@
+import {readCalculationFixture} from './calculation-fixture.js';
 import {searchProgressPercent} from '../docs/js/summary-policy.js';
 import {verifyTeamSummary} from '../docs/js/team-summary.js';
 import test from 'node:test';
@@ -11,7 +12,7 @@ import {defaultSearchConfig} from '../docs/js/search-config.js';
 import {classifyTarget} from '../docs/js/ranking.js';
 import {exhaustiveCost,costLevel,renderCost} from '../docs/js/exhaustive-cost.js';
 import {renderSearchControls,renderSearchResult} from '../docs/js/condition-search-ui.js';
-const raw=JSON.parse(await readFile(new URL('../docs/data/default.json',import.meta.url)));
+const raw=await readCalculationFixture();
 const data=()=>migrateData(raw);
 const scores=SCORES.map(([h,a])=>`${h}-${a}`);
 const input=(mode='points',games=[],points=[0,0,35,25,15,5])=>({mode,teamIds:['a','b','c','d','e','f'],points,battleDiffs:[0,0,0,0,0,0],roundDiffs:[0,0,0,0,0,0],matches:games});

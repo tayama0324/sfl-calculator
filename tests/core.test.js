@@ -1,14 +1,17 @@
+import {readCalculationFixture} from './calculation-fixture.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { SCORES, candidates, prepare, remaining, current, validate, verifyFractions, formatPercent, validDifferences } from '../docs/js/model.js';
 import { calculate } from '../docs/js/engine.js';
 
-const initial = JSON.parse(await readFile(new URL('../docs/data/default.json', import.meta.url)));
+const initial = await readCalculationFixture();
 const clone = () => structuredClone(initial);
 const baseInput = (points = [0,0,0,0,0,0], matches = []) => ({ points, matches, teamIds: ['a','b','c','d','e','f'] });
 const match = (home, away, outcomes = SCORES) => ({ home, away, outcomes });
-test('initial fixtures: 60 unique home/away matches; baseline and differences reconcile', () => {
+test('initial fixtures: 60 unique home/away matches; baseline and differences reconcile', async () => {
+  const published=JSON.parse(await readFile(new URL('../docs/data/default.json',import.meta.url)));
+  assert.deepEqual(validate(published), []);assert.equal(remaining(published.divisions[0]).length,0);
   assert.deepEqual(validate(initial), []);
   assert.equal(remaining(initial.divisions[0]).length, 3);
   assert.equal(remaining(initial.divisions[1]).length, 3);

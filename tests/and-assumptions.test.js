@@ -1,3 +1,4 @@
+import {readCalculationFixture} from './calculation-fixture.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -9,7 +10,7 @@ import {exhaustiveCost} from '../docs/js/exhaustive-cost.js';
 import {necessaryMatchRules} from '../docs/js/necessary-assumptions.js';
 import {runConditionSearch,searchFingerprint} from '../docs/js/condition-search.js';
 import {createMonteCarlo,checkpointResults} from '../docs/js/monte-carlo.js';
-const raw=JSON.parse(await readFile(new URL('../docs/data/default.json',import.meta.url)));
+const raw=await readCalculationFixture();
 const rule=(metric,value,operator='gte')=>({id:`${metric}-${operator}-${value}`,metric,value,operator,source:'manual'});
 const fresh=()=>migrateData(raw);
 function small(){const d=fresh().divisions[0];d.cases=[];for(const m of remaining(d).slice(1))d.results[m.id]={homePoints:40,awayPoints:0,homeBattleDiffDelta:7,homeRoundDiffDelta:14};return d;}

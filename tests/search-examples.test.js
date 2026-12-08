@@ -1,3 +1,4 @@
+import {readCalculationFixture} from './calculation-fixture.js';
 import test from 'node:test';import assert from 'node:assert/strict';
 import {searchExamples,CONFIRMED_EXAMPLE} from '../docs/js/search-examples.js';
 import {searchPrepared,reconstructExample,runConditionSearch} from '../docs/js/condition-search.js';
@@ -15,7 +16,7 @@ test('unresolved minimum is never labeled achieved, and impossible results have 
  const impossible=searchPrepared({...base,points:[0,100,0,0,0,0],matches:[]},{targetTeamId:'a',goal:'first'});assert.deepEqual(searchExamples(impossible).map(x=>x.label),['未達成の例']);
 });
 test('rendered default equals the first named button and explicit labels survive shared witness IDs',async()=>{
- const data=migrateData(JSON.parse(await readFile(new URL('../docs/data/default.json',import.meta.url))));const d=data.divisions[0];d.cases=[];
+ const data=migrateData(await readCalculationFixture());const d=data.divisions[0];d.cases=[];
  for(const m of remaining(d))d.fixedScores[m.id]='40-0';
  const c={targetTeamId:'fav',mode:'points',goal:'all',caseId:'@input'},r=runConditionSearch(d,c);
  const saved={input:d,config:c,status:'done',result:r,seconds:0,fingerprint:r.fingerprint};
