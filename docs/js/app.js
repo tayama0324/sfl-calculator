@@ -1,3 +1,4 @@
+import {mountSeasonHistory,stopSeasonHistory} from './season-history-ui.js';
 import {renderPointModeWarning} from './point-mode-warning.js';
 import {bindFinalFixtures} from './final-fixtures-ui.js';
 import {renderQualificationTrendBody} from './qualification-trends-ui.js';
@@ -142,6 +143,7 @@ function renderSchedule(d,editable) {
   return `<details class="schedule-panel" id="schedule"><summary>残り日程・将来の仮定 <span class="schedule-count">${editable.length}試合${assumed?` · 仮定${assumed}試合・条件${editable.reduce((n,m)=>n+rulesFor(d,m.id).length,0)}件を適用中`:''}</span></summary><div class="section-heading"><p class="section-intro">「この試合がこの結果なら」を指定できます。空欄の試合はすべての結果を探索します。</p><button class="tiny-button secondary-button" id="clear-fixed">仮定を解除</button></div><p class="input-note">「詳細を入力」でポイントの上下限や得失点差も指定できます。仮定は現在の累計を変えず、両方の探索に反映されます。</p>${rounds.map((r,i)=>`<details class="schedule-round" id="round-${d.id}-${r}" ${i===0?'open':''}><summary>第${r}節 <span>${editable.filter(m=>m.round===r).length}試合${editable.some(m=>m.round===r&&rulesFor(d,m.id).length)?' · 仮定あり':''}</span></summary><div class="fixtures">${editable.filter(m=>m.round===r).map(m=>renderFixture(d,m)).join('')}</div></details>`).join('')}${editable.length?'':'<p class="input-note">残り試合はありません。</p>'}</details>`;
 }
 function enterSummary(){
+  stopSeasonHistory();
   if(run)stopRun('画面を移動したため計算を停止しました。');
   $('#result-dialog').close();
   const route=parseSummaryRoute(location.hash,data),version=++navigationVersion;
@@ -156,7 +158,7 @@ function enterSummary(){
     }else results.delete(active);
   }
   render();window.scrollTo(0,0);
-  if(page==='home')return;
+  if(page==='home'||seasonComplete(division()))return;
   queueMicrotask(()=>{
     if(version!==navigationVersion||run)return;
     if(page==='division')startCalculation(false,true);
@@ -168,6 +170,8 @@ function normalizePresetSettings(){for(const d of data.divisions)d.simulation.tr
 function render() {
   document.body.dataset.page=page;
   if(page==='home'){$('#app').innerHTML=divisionSelection(data);return;}
+  if(seasonComplete(division())){document.querySelector('.model-notice').hidden=true;mountSeasonHistory($('#app'),division(),page==='team'?data.conditionSearch[active].targetTeamId:null);return;}
+  document.querySelector('.model-notice').hidden=false;
   const openDetails=[...document.querySelectorAll('#app details[id][open]')].map(el=>el.id);
   const closedDetails=[...document.querySelectorAll('#app details[id]:not([open])')].map(el=>el.id);
   const focused = document.activeElement;

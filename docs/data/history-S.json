@@ -1,0 +1,528 @@
+{
+  "version": 1,
+  "season": 2026,
+  "divisionId": "S",
+  "rounds": [
+    {
+      "round": 1,
+      "asOf": "2026-08-25",
+      "source": {
+        "label": "eSports World",
+        "url": "https://esports-world.jp/report/64915"
+      },
+      "standings": [
+        {
+          "teamId": "zet",
+          "played": 1,
+          "points": 40,
+          "battleDiff": 6,
+          "roundDiff": 10
+        },
+        {
+          "teamId": "fav",
+          "played": 1,
+          "points": 30,
+          "battleDiff": 3,
+          "roundDiff": 1
+        },
+        {
+          "teamId": "sol",
+          "played": 1,
+          "points": 30,
+          "battleDiff": 2,
+          "roundDiff": 1
+        },
+        {
+          "teamId": "ibs",
+          "played": 1,
+          "points": 20,
+          "battleDiff": -3,
+          "roundDiff": -1
+        },
+        {
+          "teamId": "cr",
+          "played": 1,
+          "points": 0,
+          "battleDiff": -6,
+          "roundDiff": -10
+        },
+        {
+          "teamId": "ixa",
+          "played": 1,
+          "points": 10,
+          "battleDiff": -2,
+          "roundDiff": -1
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "asOf": "2026-09-01",
+      "source": {
+        "label": "eSports World",
+        "url": "https://esports-world.jp/report/65252"
+      },
+      "standings": [
+        {
+          "teamId": "zet",
+          "played": 2,
+          "points": 80,
+          "battleDiff": 9,
+          "roundDiff": 16
+        },
+        {
+          "teamId": "fav",
+          "played": 2,
+          "points": 40,
+          "battleDiff": 1,
+          "roundDiff": -1
+        },
+        {
+          "teamId": "sol",
+          "played": 2,
+          "points": 60,
+          "battleDiff": 4,
+          "roundDiff": 3
+        },
+        {
+          "teamId": "ibs",
+          "played": 2,
+          "points": 40,
+          "battleDiff": -4,
+          "roundDiff": -4
+        },
+        {
+          "teamId": "cr",
+          "played": 2,
+          "points": 30,
+          "battleDiff": -5,
+          "roundDiff": -7
+        },
+        {
+          "teamId": "ixa",
+          "played": 2,
+          "points": 10,
+          "battleDiff": -5,
+          "roundDiff": -7
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "asOf": "2026-09-08",
+      "source": {
+        "label": "eSports World",
+        "url": "https://esports-world.jp/report/65550"
+      },
+      "standings": [
+        {
+          "teamId": "zet",
+          "played": 3,
+          "points": 80,
+          "battleDiff": 5,
+          "roundDiff": 10
+        },
+        {
+          "teamId": "fav",
+          "played": 3,
+          "points": 80,
+          "battleDiff": 6,
+          "roundDiff": 4
+        },
+        {
+          "teamId": "sol",
+          "played": 3,
+          "points": 90,
+          "battleDiff": 4,
+          "roundDiff": 2
+        },
+        {
+          "teamId": "ibs",
+          "played": 3,
+          "points": 80,
+          "battleDiff": 0,
+          "roundDiff": 2
+        },
+        {
+          "teamId": "cr",
+          "played": 3,
+          "points": 40,
+          "battleDiff": -5,
+          "roundDiff": -6
+        },
+        {
+          "teamId": "ixa",
+          "played": 3,
+          "points": 10,
+          "battleDiff": -10,
+          "roundDiff": -12
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "asOf": "2026-10-16",
+      "source": {
+        "label": "eSports World",
+        "url": "https://esports-world.jp/report/66906"
+      },
+      "standings": [
+        {
+          "teamId": "zet",
+          "played": 4,
+          "points": 120,
+          "battleDiff": 10,
+          "roundDiff": 16
+        },
+        {
+          "teamId": "fav",
+          "played": 4,
+          "points": 100,
+          "battleDiff": 5,
+          "roundDiff": 3
+        },
+        {
+          "teamId": "sol",
+          "played": 4,
+          "points": 90,
+          "battleDiff": -1,
+          "roundDiff": -4
+        },
+        {
+          "teamId": "ibs",
+          "played": 4,
+          "points": 110,
+          "battleDiff": 1,
+          "roundDiff": 2
+        },
+        {
+          "teamId": "cr",
+          "played": 4,
+          "points": 70,
+          "battleDiff": -4,
+          "roundDiff": -5
+        },
+        {
+          "teamId": "ixa",
+          "played": 4,
+          "points": 20,
+          "battleDiff": -11,
+          "roundDiff": -12
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "asOf": "2026-10-23",
+      "source": {
+        "label": "eSports World",
+        "url": "https://esports-world.jp/report/67346"
+      },
+      "standings": [
+        {
+          "teamId": "zet",
+          "played": 5,
+          "points": 120,
+          "battleDiff": 6,
+          "roundDiff": 11
+        },
+        {
+          "teamId": "fav",
+          "played": 5,
+          "points": 140,
+          "battleDiff": 9,
+          "roundDiff": 8
+        },
+        {
+          "teamId": "sol",
+          "played": 5,
+          "points": 120,
+          "battleDiff": 2,
+          "roundDiff": 1
+        },
+        {
+          "teamId": "ibs",
+          "played": 5,
+          "points": 130,
+          "battleDiff": -2,
+          "roundDiff": -3
+        },
+        {
+          "teamId": "cr",
+          "played": 5,
+          "points": 80,
+          "battleDiff": -5,
+          "roundDiff": -4
+        },
+        {
+          "teamId": "ixa",
+          "played": 5,
+          "points": 50,
+          "battleDiff": -10,
+          "roundDiff": -13
+        }
+      ]
+    },
+    {
+      "round": 6,
+      "asOf": "2026-10-30",
+      "source": {
+        "label": "eSports World",
+        "url": "https://esports-world.jp/report/67381"
+      },
+      "standings": [
+        {
+          "teamId": "zet",
+          "played": 6,
+          "points": 150,
+          "battleDiff": 8,
+          "roundDiff": 13
+        },
+        {
+          "teamId": "fav",
+          "played": 6,
+          "points": 170,
+          "battleDiff": 13,
+          "roundDiff": 15
+        },
+        {
+          "teamId": "sol",
+          "played": 6,
+          "points": 150,
+          "battleDiff": 4,
+          "roundDiff": 5
+        },
+        {
+          "teamId": "ibs",
+          "played": 6,
+          "points": 140,
+          "battleDiff": -6,
+          "roundDiff": -10
+        },
+        {
+          "teamId": "cr",
+          "played": 6,
+          "points": 100,
+          "battleDiff": -7,
+          "roundDiff": -6
+        },
+        {
+          "teamId": "ixa",
+          "played": 6,
+          "points": 70,
+          "battleDiff": -12,
+          "roundDiff": -17
+        }
+      ]
+    },
+    {
+      "round": 7,
+      "asOf": "2026-11-06",
+      "source": {
+        "label": "eSports World",
+        "url": "https://esports-world.jp/report/67666",
+        "note": "FAVのラウンド得失は既存の検証済み第7節データ（+15）を使用。記事表の+16は対戦相手との増減・合計0に整合しない。"
+      },
+      "standings": [
+        {
+          "teamId": "zet",
+          "played": 7,
+          "points": 190,
+          "battleDiff": 12,
+          "roundDiff": 16
+        },
+        {
+          "teamId": "fav",
+          "played": 7,
+          "points": 180,
+          "battleDiff": 12,
+          "roundDiff": 15
+        },
+        {
+          "teamId": "sol",
+          "played": 7,
+          "points": 180,
+          "battleDiff": 5,
+          "roundDiff": 5
+        },
+        {
+          "teamId": "ibs",
+          "played": 7,
+          "points": 150,
+          "battleDiff": -9,
+          "roundDiff": -16
+        },
+        {
+          "teamId": "cr",
+          "played": 7,
+          "points": 130,
+          "battleDiff": -4,
+          "roundDiff": 0
+        },
+        {
+          "teamId": "ixa",
+          "played": 7,
+          "points": 70,
+          "battleDiff": -16,
+          "roundDiff": -20
+        }
+      ]
+    },
+    {
+      "round": 8,
+      "asOf": "2026-11-13",
+      "source": {
+        "label": "eSports World",
+        "url": "https://esports-world.jp/report/68004"
+      },
+      "standings": [
+        {
+          "teamId": "zet",
+          "played": 8,
+          "points": 210,
+          "battleDiff": 12,
+          "roundDiff": 16
+        },
+        {
+          "teamId": "fav",
+          "played": 8,
+          "points": 200,
+          "battleDiff": 10,
+          "roundDiff": 15
+        },
+        {
+          "teamId": "sol",
+          "played": 8,
+          "points": 210,
+          "battleDiff": 5,
+          "roundDiff": 6
+        },
+        {
+          "teamId": "ibs",
+          "played": 8,
+          "points": 180,
+          "battleDiff": -9,
+          "roundDiff": -16
+        },
+        {
+          "teamId": "cr",
+          "played": 8,
+          "points": 150,
+          "battleDiff": -4,
+          "roundDiff": -1
+        },
+        {
+          "teamId": "ixa",
+          "played": 8,
+          "points": 100,
+          "battleDiff": -14,
+          "roundDiff": -20
+        }
+      ]
+    },
+    {
+      "round": 9,
+      "asOf": "2026-12-01",
+      "source": {
+        "label": "eSports World",
+        "url": "https://esports-world.jp/report/68668"
+      },
+      "standings": [
+        {
+          "teamId": "zet",
+          "played": 9,
+          "points": 240,
+          "battleDiff": 11,
+          "roundDiff": 17
+        },
+        {
+          "teamId": "fav",
+          "played": 9,
+          "points": 230,
+          "battleDiff": 12,
+          "roundDiff": 19
+        },
+        {
+          "teamId": "sol",
+          "played": 9,
+          "points": 230,
+          "battleDiff": 6,
+          "roundDiff": 5
+        },
+        {
+          "teamId": "ibs",
+          "played": 9,
+          "points": 190,
+          "battleDiff": -12,
+          "roundDiff": -22
+        },
+        {
+          "teamId": "cr",
+          "played": 9,
+          "points": 160,
+          "battleDiff": -6,
+          "roundDiff": -5
+        },
+        {
+          "teamId": "ixa",
+          "played": 9,
+          "points": 130,
+          "battleDiff": -11,
+          "roundDiff": -14
+        }
+      ]
+    },
+    {
+      "round": 10,
+      "asOf": "2026-12-08",
+      "source": {
+        "label": "ユーザー提供の確定成績",
+        "url": null
+      },
+      "standings": [
+        {
+          "teamId": "zet",
+          "played": 10,
+          "points": 270,
+          "battleDiff": 14,
+          "roundDiff": 21
+        },
+        {
+          "teamId": "fav",
+          "played": 10,
+          "points": 240,
+          "battleDiff": 9,
+          "roundDiff": 15
+        },
+        {
+          "teamId": "sol",
+          "played": 10,
+          "points": 240,
+          "battleDiff": 4,
+          "roundDiff": 5
+        },
+        {
+          "teamId": "ibs",
+          "played": 10,
+          "points": 220,
+          "battleDiff": -10,
+          "roundDiff": -22
+        },
+        {
+          "teamId": "cr",
+          "played": 10,
+          "points": 190,
+          "battleDiff": -4,
+          "roundDiff": -2
+        },
+        {
+          "teamId": "ixa",
+          "played": 10,
+          "points": 140,
+          "battleDiff": -13,
+          "roundDiff": -17
+        }
+      ]
+    }
+  ]
+}
