@@ -2,7 +2,7 @@ import test from 'node:test';import assert from 'node:assert/strict';import {rea
 import {migrateData,prepare,BASE_CASE} from '../docs/js/model.js';
 import {validateHistory,historySnapshot,allocatedGoals,createHistoryRound} from '../docs/js/season-history.js';
 import {calculateTeamSummary} from '../docs/js/team-summary.js';
-import {renderHistoryChart,renderTeamHistoryChart,sortedHistoryTeams} from '../docs/js/season-history-ui.js';
+import {renderHistoryChart,renderTeamHistoryChart,renderTeamScoreHistory,sortedHistoryTeams} from '../docs/js/season-history-ui.js';
 const data=migrateData(JSON.parse(await readFile(new URL('../docs/data/default.json',import.meta.url))));
 const d=data.divisions[0],history=JSON.parse(await readFile(new URL('../docs/data/history-S.json',import.meta.url)));
 test('historical standings cover every round, reconcile each fixture and match the final publication',()=>{
@@ -62,4 +62,15 @@ test('Division F final publication has complete valid history and exact final ra
  ['g8s',280,17,23],['rej',260,17,36],['rid',220,0,2],['vl',200,-9,-16],['dfm',190,-5,-11],['oja',110,-20,-34]]);
  const sample=await createHistoryRound(f,h.rounds[9],'final');assert(sample.exact);sample.step(1);
  assert.deepEqual(sample.result().ranks,Array.from({length:6},(_,i)=>Array.from({length:6},(_,j)=>Number(i===j))));
+});
+
+test('team score history shows per-round gains and cumulative standings with shared ranks for ties',()=>{
+ const html=renderTeamScoreHistory(history,'zet');
+ assert.equal((html.match(/<th scope="row">/g)||[]).length,10);
+ assert.match(html,/<th scope="row">第10節<\/th><td>30<\/td><td>270<\/td><td>1位<\/td><td>\+14<\/td><td>\+21<\/td>/);
+ const tied={rounds:[{round:1,standings:[
+  {teamId:'a',points:30,battleDiff:1,roundDiff:2},
+  {teamId:'b',points:30,battleDiff:1,roundDiff:2},
+  {teamId:'c',points:40,battleDiff:2,roundDiff:3}]}]};
+ assert.match(renderTeamScoreHistory(tied,'a'),/<td>30<\/td><td>30<\/td><td>2位タイ<\/td>/);
 });

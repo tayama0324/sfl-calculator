@@ -144,3 +144,7 @@ body[data-page=home] .compact-hero,body[data-page=home] .model-notice,body[data-
 .history-team-nav .team-summary-link { width: 100%; box-sizing: border-box; padding: 10px 12px; }
 @media(max-width:700px) { .history-team-nav>div { grid-template-columns: repeat(3,minmax(0,1fr)); } }
 .summary-heading+.history-team-nav { display: block; }
+.history-team-scores { margin: 24px 0; padding-top: 20px; border-top: 1px solid var(--line); }
+.history-team-scores h2 { margin-bottom: 12px; }
+.history-team-scores table { min-width: 660px; }
+.history-team-scores th, .history-team-scores td { white-space: nowrap; }
