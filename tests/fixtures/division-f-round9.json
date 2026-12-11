@@ -1,0 +1,330 @@
+{
+  "id": "F",
+  "teams": [
+    {
+      "id": "g8s",
+      "name": "Good 8 Squad",
+      "shortName": "G8S"
+    },
+    {
+      "id": "rej",
+      "name": "REJECT",
+      "shortName": "REJECT"
+    },
+    {
+      "id": "rid",
+      "name": "RIDDLE ORDER",
+      "shortName": "RID"
+    },
+    {
+      "id": "vl",
+      "name": "VARREL",
+      "shortName": "VARREL"
+    },
+    {
+      "id": "dfm",
+      "name": "DetonatioN FocusMe",
+      "shortName": "DFM"
+    },
+    {
+      "id": "oja",
+      "name": "名古屋NTPOJA",
+      "shortName": "OJA"
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "f-1-g8s-oja",
+      "round": 1,
+      "homeTeamId": "g8s",
+      "awayTeamId": "oja",
+      "scheduledAt": "2026-08-28"
+    },
+    {
+      "id": "f-1-rej-vl",
+      "round": 1,
+      "homeTeamId": "rej",
+      "awayTeamId": "vl",
+      "scheduledAt": "2026-08-28"
+    },
+    {
+      "id": "f-1-dfm-rid",
+      "round": 1,
+      "homeTeamId": "dfm",
+      "awayTeamId": "rid",
+      "scheduledAt": "2026-08-28"
+    },
+    {
+      "id": "f-2-rid-rej",
+      "round": 2,
+      "homeTeamId": "rid",
+      "awayTeamId": "rej",
+      "scheduledAt": "2026-09-04"
+    },
+    {
+      "id": "f-2-dfm-oja",
+      "round": 2,
+      "homeTeamId": "dfm",
+      "awayTeamId": "oja",
+      "scheduledAt": "2026-09-04"
+    },
+    {
+      "id": "f-2-vl-g8s",
+      "round": 2,
+      "homeTeamId": "vl",
+      "awayTeamId": "g8s",
+      "scheduledAt": "2026-09-04"
+    },
+    {
+      "id": "f-3-rid-oja",
+      "round": 3,
+      "homeTeamId": "rid",
+      "awayTeamId": "oja",
+      "scheduledAt": "2026-10-06"
+    },
+    {
+      "id": "f-3-rej-g8s",
+      "round": 3,
+      "homeTeamId": "rej",
+      "awayTeamId": "g8s",
+      "scheduledAt": "2026-10-06"
+    },
+    {
+      "id": "f-3-vl-dfm",
+      "round": 3,
+      "homeTeamId": "vl",
+      "awayTeamId": "dfm",
+      "scheduledAt": "2026-10-06"
+    },
+    {
+      "id": "f-4-rid-g8s",
+      "round": 4,
+      "homeTeamId": "rid",
+      "awayTeamId": "g8s",
+      "scheduledAt": "2026-10-20"
+    },
+    {
+      "id": "f-4-dfm-rej",
+      "round": 4,
+      "homeTeamId": "dfm",
+      "awayTeamId": "rej",
+      "scheduledAt": "2026-10-20"
+    },
+    {
+      "id": "f-4-oja-vl",
+      "round": 4,
+      "homeTeamId": "oja",
+      "awayTeamId": "vl",
+      "scheduledAt": "2026-10-20"
+    },
+    {
+      "id": "f-5-g8s-dfm",
+      "round": 5,
+      "homeTeamId": "g8s",
+      "awayTeamId": "dfm",
+      "scheduledAt": "2026-10-27"
+    },
+    {
+      "id": "f-5-vl-rid",
+      "round": 5,
+      "homeTeamId": "vl",
+      "awayTeamId": "rid",
+      "scheduledAt": "2026-10-27"
+    },
+    {
+      "id": "f-5-oja-rej",
+      "round": 5,
+      "homeTeamId": "oja",
+      "awayTeamId": "rej",
+      "scheduledAt": "2026-10-27"
+    },
+    {
+      "id": "f-6-rid-dfm",
+      "round": 6,
+      "homeTeamId": "rid",
+      "awayTeamId": "dfm",
+      "scheduledAt": "2026-11-03"
+    },
+    {
+      "id": "f-6-vl-rej",
+      "round": 6,
+      "homeTeamId": "vl",
+      "awayTeamId": "rej",
+      "scheduledAt": "2026-11-03"
+    },
+    {
+      "id": "f-6-oja-g8s",
+      "round": 6,
+      "homeTeamId": "oja",
+      "awayTeamId": "g8s",
+      "scheduledAt": "2026-11-03"
+    },
+    {
+      "id": "f-7-g8s-vl",
+      "round": 7,
+      "homeTeamId": "g8s",
+      "awayTeamId": "vl",
+      "scheduledAt": "2026-11-10"
+    },
+    {
+      "id": "f-7-rej-rid",
+      "round": 7,
+      "homeTeamId": "rej",
+      "awayTeamId": "rid",
+      "scheduledAt": "2026-11-10"
+    },
+    {
+      "id": "f-7-oja-dfm",
+      "round": 7,
+      "homeTeamId": "oja",
+      "awayTeamId": "dfm",
+      "scheduledAt": "2026-11-10"
+    },
+    {
+      "id": "f-8-g8s-rej",
+      "round": 8,
+      "homeTeamId": "g8s",
+      "awayTeamId": "rej",
+      "scheduledAt": "2026-11-27"
+    },
+    {
+      "id": "f-8-dfm-vl",
+      "round": 8,
+      "homeTeamId": "dfm",
+      "awayTeamId": "vl",
+      "scheduledAt": "2026-11-27"
+    },
+    {
+      "id": "f-8-oja-rid",
+      "round": 8,
+      "homeTeamId": "oja",
+      "awayTeamId": "rid",
+      "scheduledAt": "2026-11-27"
+    },
+    {
+      "id": "f-9-g8s-rid",
+      "round": 9,
+      "homeTeamId": "g8s",
+      "awayTeamId": "rid",
+      "scheduledAt": "2026-12-04"
+    },
+    {
+      "id": "f-9-rej-dfm",
+      "round": 9,
+      "homeTeamId": "rej",
+      "awayTeamId": "dfm",
+      "scheduledAt": "2026-12-04"
+    },
+    {
+      "id": "f-9-vl-oja",
+      "round": 9,
+      "homeTeamId": "vl",
+      "awayTeamId": "oja",
+      "scheduledAt": "2026-12-04"
+    },
+    {
+      "id": "f-10-rid-vl",
+      "round": 10,
+      "homeTeamId": "rid",
+      "awayTeamId": "vl",
+      "scheduledAt": "2026-12-11"
+    },
+    {
+      "id": "f-10-rej-oja",
+      "round": 10,
+      "homeTeamId": "rej",
+      "awayTeamId": "oja",
+      "scheduledAt": "2026-12-11"
+    },
+    {
+      "id": "f-10-dfm-g8s",
+      "round": 10,
+      "homeTeamId": "dfm",
+      "awayTeamId": "g8s",
+      "scheduledAt": "2026-12-11"
+    }
+  ],
+  "baseline": {
+    "asOf": "2026-12-04",
+    "sourceStatus": "user-provided",
+    "includedMatchIds": [
+      "f-1-g8s-oja",
+      "f-1-rej-vl",
+      "f-1-dfm-rid",
+      "f-2-rid-rej",
+      "f-2-dfm-oja",
+      "f-2-vl-g8s",
+      "f-3-rid-oja",
+      "f-3-rej-g8s",
+      "f-3-vl-dfm",
+      "f-4-rid-g8s",
+      "f-4-dfm-rej",
+      "f-4-oja-vl",
+      "f-5-g8s-dfm",
+      "f-5-vl-rid",
+      "f-5-oja-rej",
+      "f-6-rid-dfm",
+      "f-6-vl-rej",
+      "f-6-oja-g8s",
+      "f-7-g8s-vl",
+      "f-7-rej-rid",
+      "f-7-oja-dfm",
+      "f-8-g8s-rej",
+      "f-8-dfm-vl",
+      "f-8-oja-rid",
+      "f-9-g8s-rid",
+      "f-9-rej-dfm",
+      "f-9-vl-oja"
+    ],
+    "standings": [
+      {
+        "teamId": "g8s",
+        "played": 9,
+        "points": 260,
+        "battleDiff": 17,
+        "roundDiff": 23
+      },
+      {
+        "teamId": "rej",
+        "played": 9,
+        "points": 220,
+        "battleDiff": 12,
+        "roundDiff": 25
+      },
+      {
+        "teamId": "rid",
+        "played": 9,
+        "points": 210,
+        "battleDiff": 1,
+        "roundDiff": 3
+      },
+      {
+        "teamId": "vl",
+        "played": 9,
+        "points": 170,
+        "battleDiff": -10,
+        "roundDiff": -17
+      },
+      {
+        "teamId": "dfm",
+        "played": 9,
+        "points": 160,
+        "battleDiff": -5,
+        "roundDiff": -11
+      },
+      {
+        "teamId": "oja",
+        "played": 9,
+        "points": 110,
+        "battleDiff": -15,
+        "roundDiff": -23
+      }
+    ]
+  },
+  "results": {},
+  "scenario": {
+    "mode": "normal",
+    "targetTeamId": "rid",
+    "fixedScores": {}
+  }
+}

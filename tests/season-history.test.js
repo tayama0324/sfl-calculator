@@ -54,3 +54,12 @@ test('historical rank probabilities conserve every team and rank including full 
  assert.match(html,/最終順位確率の推移/);assert.match(html,/ZETA DIVISION Geekly・6位/);
  assert.equal((html.match(/<circle /g)||[]).length,12);assert.equal((html.match(/<g hidden>/g)||[]).length,5);
 });
+
+test('Division F final publication has complete valid history and exact final ranks',async()=>{
+ const f=data.divisions.find(d=>d.id==='F'),h=JSON.parse(await readFile(new URL('../docs/data/history-F.json',import.meta.url)));
+ assert(validateHistory(f,h));assert.equal(prepare(f,BASE_CASE).matches.length,0);
+ assert.deepEqual(f.baseline.standings.map(s=>[s.teamId,s.points,s.battleDiff,s.roundDiff]),[
+ ['g8s',280,17,23],['rej',260,17,36],['rid',220,0,2],['vl',200,-9,-16],['dfm',190,-5,-11],['oja',110,-20,-34]]);
+ const sample=await createHistoryRound(f,h.rounds[9],'final');assert(sample.exact);sample.step(1);
+ assert.deepEqual(sample.result().ranks,Array.from({length:6},(_,i)=>Array.from({length:6},(_,j)=>Number(i===j))));
+});

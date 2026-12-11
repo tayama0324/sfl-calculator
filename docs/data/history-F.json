@@ -1,0 +1,524 @@
+{
+  "version": 1,
+  "season": 2026,
+  "divisionId": "F",
+  "rounds": [
+    {
+      "round": 1,
+      "asOf": "2026-08-28",
+      "source": {
+        "label": "eSports World",
+        "url": "https://esports-world.jp/report/65146"
+      },
+      "standings": [
+        {
+          "teamId": "g8s",
+          "played": 1,
+          "points": 30,
+          "battleDiff": 3,
+          "roundDiff": 5
+        },
+        {
+          "teamId": "rej",
+          "played": 1,
+          "points": 30,
+          "battleDiff": 4,
+          "roundDiff": 8
+        },
+        {
+          "teamId": "rid",
+          "played": 1,
+          "points": 30,
+          "battleDiff": 1,
+          "roundDiff": 2
+        },
+        {
+          "teamId": "vl",
+          "played": 1,
+          "points": 10,
+          "battleDiff": -4,
+          "roundDiff": -8
+        },
+        {
+          "teamId": "dfm",
+          "played": 1,
+          "points": 10,
+          "battleDiff": -1,
+          "roundDiff": -2
+        },
+        {
+          "teamId": "oja",
+          "played": 1,
+          "points": 10,
+          "battleDiff": -3,
+          "roundDiff": -5
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "asOf": "2026-09-04",
+      "source": {
+        "label": "eSports World",
+        "url": "https://esports-world.jp/report/65320"
+      },
+      "standings": [
+        {
+          "teamId": "g8s",
+          "played": 2,
+          "points": 60,
+          "battleDiff": 5,
+          "roundDiff": 7
+        },
+        {
+          "teamId": "rej",
+          "played": 2,
+          "points": 40,
+          "battleDiff": 2,
+          "roundDiff": 3
+        },
+        {
+          "teamId": "rid",
+          "played": 2,
+          "points": 60,
+          "battleDiff": 3,
+          "roundDiff": 7
+        },
+        {
+          "teamId": "vl",
+          "played": 2,
+          "points": 30,
+          "battleDiff": -6,
+          "roundDiff": -10
+        },
+        {
+          "teamId": "dfm",
+          "played": 2,
+          "points": 40,
+          "battleDiff": 2,
+          "roundDiff": 2
+        },
+        {
+          "teamId": "oja",
+          "played": 2,
+          "points": 20,
+          "battleDiff": -6,
+          "roundDiff": -9
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "asOf": "2026-10-06",
+      "source": {
+        "label": "eSports World",
+        "url": "https://esports-world.jp/report/66630"
+      },
+      "standings": [
+        {
+          "teamId": "g8s",
+          "played": 3,
+          "points": 90,
+          "battleDiff": 7,
+          "roundDiff": 7
+        },
+        {
+          "teamId": "rej",
+          "played": 3,
+          "points": 50,
+          "battleDiff": 0,
+          "roundDiff": 3
+        },
+        {
+          "teamId": "rid",
+          "played": 3,
+          "points": 100,
+          "battleDiff": 6,
+          "roundDiff": 13
+        },
+        {
+          "teamId": "vl",
+          "played": 3,
+          "points": 50,
+          "battleDiff": -7,
+          "roundDiff": -11
+        },
+        {
+          "teamId": "dfm",
+          "played": 3,
+          "points": 70,
+          "battleDiff": 3,
+          "roundDiff": 3
+        },
+        {
+          "teamId": "oja",
+          "played": 3,
+          "points": 20,
+          "battleDiff": -9,
+          "roundDiff": -15
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "asOf": "2026-10-20",
+      "source": {
+        "label": "eSports World",
+        "url": "https://esports-world.jp/report/67159"
+      },
+      "standings": [
+        {
+          "teamId": "g8s",
+          "played": 4,
+          "points": 90,
+          "battleDiff": 4,
+          "roundDiff": 4
+        },
+        {
+          "teamId": "rej",
+          "played": 4,
+          "points": 70,
+          "battleDiff": -1,
+          "roundDiff": 0
+        },
+        {
+          "teamId": "rid",
+          "played": 4,
+          "points": 140,
+          "battleDiff": 9,
+          "roundDiff": 16
+        },
+        {
+          "teamId": "vl",
+          "played": 4,
+          "points": 60,
+          "battleDiff": -8,
+          "roundDiff": -13
+        },
+        {
+          "teamId": "dfm",
+          "played": 4,
+          "points": 100,
+          "battleDiff": 4,
+          "roundDiff": 6
+        },
+        {
+          "teamId": "oja",
+          "played": 4,
+          "points": 50,
+          "battleDiff": -8,
+          "roundDiff": -13
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "asOf": "2026-10-27",
+      "source": {
+        "label": "eSports World",
+        "url": "https://esports-world.jp/report/67358"
+      },
+      "standings": [
+        {
+          "teamId": "g8s",
+          "played": 5,
+          "points": 120,
+          "battleDiff": 7,
+          "roundDiff": 8
+        },
+        {
+          "teamId": "rej",
+          "played": 5,
+          "points": 110,
+          "battleDiff": 5,
+          "roundDiff": 11
+        },
+        {
+          "teamId": "rid",
+          "played": 5,
+          "points": 150,
+          "battleDiff": 8,
+          "roundDiff": 16
+        },
+        {
+          "teamId": "vl",
+          "played": 5,
+          "points": 90,
+          "battleDiff": -7,
+          "roundDiff": -13
+        },
+        {
+          "teamId": "dfm",
+          "played": 5,
+          "points": 120,
+          "battleDiff": 1,
+          "roundDiff": 2
+        },
+        {
+          "teamId": "oja",
+          "played": 5,
+          "points": 50,
+          "battleDiff": -14,
+          "roundDiff": -24
+        }
+      ]
+    },
+    {
+      "round": 6,
+      "asOf": "2026-11-03",
+      "source": {
+        "label": "eSports World",
+        "url": "https://esports-world.jp/report/67660"
+      },
+      "standings": [
+        {
+          "teamId": "g8s",
+          "played": 6,
+          "points": 150,
+          "battleDiff": 7,
+          "roundDiff": 7
+        },
+        {
+          "teamId": "rej",
+          "played": 6,
+          "points": 140,
+          "battleDiff": 7,
+          "roundDiff": 17
+        },
+        {
+          "teamId": "rid",
+          "played": 6,
+          "points": 180,
+          "battleDiff": 10,
+          "roundDiff": 19
+        },
+        {
+          "teamId": "vl",
+          "played": 6,
+          "points": 110,
+          "battleDiff": -9,
+          "roundDiff": -19
+        },
+        {
+          "teamId": "dfm",
+          "played": 6,
+          "points": 130,
+          "battleDiff": -1,
+          "roundDiff": -1
+        },
+        {
+          "teamId": "oja",
+          "played": 6,
+          "points": 60,
+          "battleDiff": -14,
+          "roundDiff": -23
+        }
+      ]
+    },
+    {
+      "round": 7,
+      "asOf": "2026-11-10",
+      "source": {
+        "label": "ユーザー提供の第7節確定成績"
+      },
+      "standings": [
+        {
+          "teamId": "g8s",
+          "played": 7,
+          "points": 190,
+          "battleDiff": 11,
+          "roundDiff": 12
+        },
+        {
+          "teamId": "rej",
+          "played": 7,
+          "points": 180,
+          "battleDiff": 12,
+          "roundDiff": 25
+        },
+        {
+          "teamId": "rid",
+          "played": 7,
+          "points": 180,
+          "battleDiff": 5,
+          "roundDiff": 11
+        },
+        {
+          "teamId": "vl",
+          "played": 7,
+          "points": 110,
+          "battleDiff": -13,
+          "roundDiff": -24
+        },
+        {
+          "teamId": "dfm",
+          "played": 7,
+          "points": 140,
+          "battleDiff": -2,
+          "roundDiff": -2
+        },
+        {
+          "teamId": "oja",
+          "played": 7,
+          "points": 90,
+          "battleDiff": -13,
+          "roundDiff": -22
+        }
+      ]
+    },
+    {
+      "round": 8,
+      "asOf": "2026-11-27",
+      "source": {
+        "label": "eSports World",
+        "url": "https://esports-world.jp/report/68504"
+      },
+      "standings": [
+        {
+          "teamId": "g8s",
+          "played": 8,
+          "points": 220,
+          "battleDiff": 12,
+          "roundDiff": 15
+        },
+        {
+          "teamId": "rid",
+          "played": 8,
+          "points": 210,
+          "battleDiff": 6,
+          "roundDiff": 11
+        },
+        {
+          "teamId": "rej",
+          "played": 8,
+          "points": 190,
+          "battleDiff": 11,
+          "roundDiff": 22
+        },
+        {
+          "teamId": "dfm",
+          "played": 8,
+          "points": 150,
+          "battleDiff": -4,
+          "roundDiff": -8
+        },
+        {
+          "teamId": "vl",
+          "played": 8,
+          "points": 140,
+          "battleDiff": -11,
+          "roundDiff": -18
+        },
+        {
+          "teamId": "oja",
+          "played": 8,
+          "points": 100,
+          "battleDiff": -14,
+          "roundDiff": -22
+        }
+      ]
+    },
+    {
+      "round": 9,
+      "asOf": "2026-12-04",
+      "source": {
+        "label": "ユーザー提供の第9節確定成績"
+      },
+      "standings": [
+        {
+          "teamId": "g8s",
+          "played": 9,
+          "points": 260,
+          "battleDiff": 17,
+          "roundDiff": 23
+        },
+        {
+          "teamId": "rej",
+          "played": 9,
+          "points": 220,
+          "battleDiff": 12,
+          "roundDiff": 25
+        },
+        {
+          "teamId": "rid",
+          "played": 9,
+          "points": 210,
+          "battleDiff": 1,
+          "roundDiff": 3
+        },
+        {
+          "teamId": "vl",
+          "played": 9,
+          "points": 170,
+          "battleDiff": -10,
+          "roundDiff": -17
+        },
+        {
+          "teamId": "dfm",
+          "played": 9,
+          "points": 160,
+          "battleDiff": -5,
+          "roundDiff": -11
+        },
+        {
+          "teamId": "oja",
+          "played": 9,
+          "points": 110,
+          "battleDiff": -15,
+          "roundDiff": -23
+        }
+      ]
+    },
+    {
+      "round": 10,
+      "asOf": "2026-12-11",
+      "source": {
+        "label": "ユーザー提供の最終確定成績"
+      },
+      "standings": [
+        {
+          "teamId": "g8s",
+          "played": 10,
+          "points": 280,
+          "battleDiff": 17,
+          "roundDiff": 23
+        },
+        {
+          "teamId": "rej",
+          "played": 10,
+          "points": 260,
+          "battleDiff": 17,
+          "roundDiff": 36
+        },
+        {
+          "teamId": "rid",
+          "played": 10,
+          "points": 220,
+          "battleDiff": 0,
+          "roundDiff": 2
+        },
+        {
+          "teamId": "vl",
+          "played": 10,
+          "points": 200,
+          "battleDiff": -9,
+          "roundDiff": -16
+        },
+        {
+          "teamId": "dfm",
+          "played": 10,
+          "points": 190,
+          "battleDiff": -5,
+          "roundDiff": -11
+        },
+        {
+          "teamId": "oja",
+          "played": 10,
+          "points": 110,
+          "battleDiff": -20,
+          "roundDiff": -34
+        }
+      ]
+    }
+  ]
+}

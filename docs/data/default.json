@@ -601,7 +601,7 @@
         }
       ],
       "baseline": {
-        "asOf": "2026-12-04",
+        "asOf": "2026-12-11",
         "sourceStatus": "user-provided",
         "includedMatchIds": [
           "f-1-g8s-oja",
@@ -630,50 +630,53 @@
           "f-8-oja-rid",
           "f-9-g8s-rid",
           "f-9-rej-dfm",
-          "f-9-vl-oja"
+          "f-9-vl-oja",
+          "f-10-rid-vl",
+          "f-10-rej-oja",
+          "f-10-dfm-g8s"
         ],
         "standings": [
           {
             "teamId": "g8s",
-            "played": 9,
-            "points": 260,
+            "played": 10,
+            "points": 280,
             "battleDiff": 17,
             "roundDiff": 23
           },
           {
             "teamId": "rej",
-            "played": 9,
-            "points": 220,
-            "battleDiff": 12,
-            "roundDiff": 25
+            "played": 10,
+            "points": 260,
+            "battleDiff": 17,
+            "roundDiff": 36
           },
           {
             "teamId": "rid",
-            "played": 9,
-            "points": 210,
-            "battleDiff": 1,
-            "roundDiff": 3
+            "played": 10,
+            "points": 220,
+            "battleDiff": 0,
+            "roundDiff": 2
           },
           {
             "teamId": "vl",
-            "played": 9,
-            "points": 170,
-            "battleDiff": -10,
-            "roundDiff": -17
+            "played": 10,
+            "points": 200,
+            "battleDiff": -9,
+            "roundDiff": -16
           },
           {
             "teamId": "dfm",
-            "played": 9,
-            "points": 160,
+            "played": 10,
+            "points": 190,
             "battleDiff": -5,
             "roundDiff": -11
           },
           {
             "teamId": "oja",
-            "played": 9,
+            "played": 10,
             "points": 110,
-            "battleDiff": -15,
-            "roundDiff": -23
+            "battleDiff": -20,
+            "roundDiff": -34
           }
         ]
       },
